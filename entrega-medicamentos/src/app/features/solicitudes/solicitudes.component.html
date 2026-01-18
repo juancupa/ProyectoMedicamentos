@@ -1,0 +1,45 @@
+<form [formGroup]="formSolicitud" (ngSubmit)="submit()">
+
+  <label>Medicamento:</label>
+  <select formControlName="idMedicamento">
+    <option [ngValue]="null" disabled selected>Seleccione...</option>
+    <option *ngFor="let m of medicamentos" [ngValue]="m.id">
+      {{ m.nombre }} - {{ m.noPos ? 'NO POS' : 'POS' }}
+    </option>
+  </select>
+  <div class="text-danger" *ngIf="isInvalid('idMedicamento')">
+    Seleccione un medicamento
+  </div>
+
+  <div *ngIf="formSolicitud.get('numeroOrden')?.enabled">
+
+    <label>Número de Orden</label>
+    <input formControlName="numeroOrden" placeholder="Número de Orden">
+    <div class="text-danger" *ngIf="isInvalid('numeroOrden')">
+      Número de orden obligatorio
+    </div>
+
+    <label>Correo</label>
+    <input formControlName="email" placeholder="Correo">
+    <div class="text-danger" *ngIf="isInvalid('email')">
+      <span *ngIf="formSolicitud.get('email')?.errors?.['required']">Email obligatorio</span>
+      <span *ngIf="formSolicitud.get('email')?.errors?.['email']">Email no válido</span>
+    </div>
+
+    <label>Teléfono</label>
+    <input formControlName="telefono" placeholder="Teléfono">
+    <div class="text-danger" *ngIf="isInvalid('telefono')">
+      Teléfono obligatorio
+    </div>
+
+    <label>Dirección</label>
+    <input formControlName="direccion" placeholder="Dirección">
+    <div class="text-danger" *ngIf="isInvalid('direccion')">
+      Dirección obligatoria
+    </div>
+
+  </div>
+
+  <button type="submit">Enviar</button>
+
+</form>

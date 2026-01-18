@@ -1,0 +1,31 @@
+<h3>Registro de usuario </h3>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div>
+      <label class="form-label">Username</label>
+      <input formControlName="username" class="form-control">
+      <div class="text-danger" *ngIf="form.controls.username.invalid && form.controls.username.touched">
+          Email invalido
+    </div>
+
+      <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input formControlName="email" class="form-control" type="email">
+      <div class="text-danger" *ngIf="form.controls.email.invalid && form.controls.email.touched">
+        Email inválido
+      </div>
+    </div>
+
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input formControlName="password" class="form-control" type="password">
+      <div class="text-danger" *ngIf="form.controls.password.invalid && form.controls.password.touched">
+        Mínimo 6 caracteres
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Registrar</button>
+
+</form>
+
